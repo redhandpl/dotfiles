@@ -62,7 +62,7 @@ nvim --headless "+Lazy! sync" +qa
 - **Git**: Aliases defined in `git/gitconfig`. LFS enabled for binary assets. Default branch: `master`
 - **Platform:** macOS.
 - **AWS/Kubernetes:** use the terminal-context skills to verify the target before running environment-dependent commands.
-- **MCP:** prefer a suitable MCP tool when it materially improves the task. Respect availability and permissions; keep a clear fallback.
+- **CLI/MCP:** prefer CLI when both CLI and MCP are suitable. Use MCP when CLI is unavailable, unsuitable, or the applicable workflow requires MCP. Respect tool permissions.
 - **Context-mode**: MCP tools available (ctx_execute, ctx_search, ctx_index, etc.) for large-output derive-and-summarize workflows. Prefer over native read/grep/shell for outputs exceeding ~20 lines
 
 ## Testing & QA

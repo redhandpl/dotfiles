@@ -8,7 +8,14 @@ description: Draft a GitHub pull request title and description, or open a ready 
 ## Select the outcome
 
 - **PR text only:** return the proposed title and Markdown body. Use local evidence and any authorized reads; do not publish or invoke `gh pr create --dry-run`, which can still push.
-- **Open a PR:** publish only when the user explicitly requests it, the target and scope are clear, and the active profile permits it. A GitHub draft PR is still a remote write. Use draft mode when requested or required by the repository. This skill does not stage, commit, rebase, push, fork, merge, or enable auto-merge. Handle any separately authorized branch preparation before following the publication steps.
+- **Open a PR:** publish only when the user explicitly requests it, the target and scope are clear, and the active profile permits it. A GitHub draft PR is still a remote write. Use draft mode when requested or required by the repository.
+
+## Branch preparation
+
+Treat local staging and commits, pushing a branch, and opening a PR as separate effects. A combined request can authorize all three when the intended changes and destination are clear. A request for PR text or to open a PR from an already-published branch does not authorize staging, committing, or pushing.
+
+Complete only the authorized preparation before starting the publication procedure. For an authorized push, verify the exact commits, destination remote and branch, and any approval required for push-triggered automation. Push only that branch without rewriting history, then verify that the remote head matches the intended commit. Stop if the destination moved unexpectedly.
+Rebasing, forking, merging, and enabling auto-merge are outside this skill.
 
 ## Write for the reviewer
 

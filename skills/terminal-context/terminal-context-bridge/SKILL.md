@@ -19,9 +19,9 @@ This skill does not store private mappings itself. It bridges to a private or lo
 
 1. Determine whether the task is AWS-only, Kubernetes-only, or EKS-crossing.
 2. Resolve target account, region, cluster, namespace, and environment from explicit user input or repo context.
-3. If the private or local overlay `terminal-context-aws-k8s` is available, use it to derive the concrete `AWS_PROFILE` and Kubernetes context commands.
-4. If the overlay is not available or context is still ambiguous, ask instead of guessing.
-5. Run the context-setting command and the first target command in the same shell session.
+3. Map that target to a concrete `AWS_PROFILE`, kubeconfig context, or both. Use explicit user or repository settings, or the private `terminal-context-aws-k8s` overlay for mappings when available.
+4. Ask when the target or mapping remains ambiguous. A missing overlay alone does not block a target resolved from explicit settings.
+5. Set the context and verify the active AWS account and region or Kubernetes cluster and namespace before the first task command, in the same shell session. For EKS verify both contexts. If the verified context does not match the intended target, stop and resolve the mismatch before running the task command.
 
 ## Guardrails
 

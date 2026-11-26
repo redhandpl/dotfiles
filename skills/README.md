@@ -83,4 +83,18 @@ An agent loads skills per execution phase. Each per-phase skill complements cros
 
 `retro` and `writing-for-agents` carry their upstream source and revision in their frontmatter, with MIT licenses in each skill directory.
 
-OMP discovers only one level below a skill root. Skills under category directories need an appropriate discovery configuration or individual links before `skill://` and `/skill:` can find them.
+## OMP discovery
+
+OMP scans one level below each skill root. Add the checkout's `skills/` directory and its category directories to `skills.customDirectories` in your OMP config. Keep any existing entries. For example, replace `/path/to/dotfiles` with the absolute checkout path:
+
+```yaml
+skills:
+  customDirectories:
+    - /path/to/dotfiles/skills
+    - /path/to/dotfiles/skills/cross-cutting
+    - /path/to/dotfiles/skills/per-phase
+    - /path/to/dotfiles/skills/stack
+    - /path/to/dotfiles/skills/terminal-context
+```
+
+Run `omp skill list --json` and confirm that the selected entries (for example, `agent-governance`, `planner`, and `github-actions`) resolve to this checkout before relying on `skill://` or `/skill:`. The private `terminal-context-aws-k8s` overlay is optional and is intentionally absent from a fresh checkout.

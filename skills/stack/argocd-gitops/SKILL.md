@@ -6,7 +6,7 @@ description: Specialist skill for ArgoCD, GitOps repositories, and manifest upda
 # ArgoCD & GitOps
 
 Use this skill when changing ArgoCD applications, ApplicationSets, Helm values or manifests in GitOps repositories, or workflows that update GitOps repositories and optionally wait for sync.
-Pair it with `devops`; add `github-actions` when the GitOps change is driven by GitHub Actions and `terminal-context-bridge` before `kubectl`, `helm`, or `argocd` terminal commands.
+Pair it with `devops`; add `github-actions` when GitHub Actions drives the GitOps change. Use `terminal-context-bridge` before terminal commands that depend on AWS or Kubernetes context.
 
 ## Repository patterns to inspect first
 
@@ -32,8 +32,7 @@ Pair it with `devops`; add `github-actions` when the GitOps change is driven by 
 - Run `helm lint` and or `helm template` when charts or values change
 - Validate that referenced manifest directories and `values.yaml` files exist
 - When approved and available, use `argocd app diff` or equivalent read-only status checks
-- Validate wait-for-sync timeout, health polling, and concurrency grouping when workflow-driven manifest updates are involved
-- Verify wait-for-sync timeouts, failure messaging, and concurrency keys for workflow-driven rollouts
+- For workflow-driven GitOps updates, verify wait-for-sync timeouts, health polling, failure messaging, and concurrency grouping and keys.
 
 ## Guardrails
 

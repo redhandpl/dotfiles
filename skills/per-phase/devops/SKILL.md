@@ -1,6 +1,6 @@
 ---
 name: devops
-description: DevOps implementation skill. Guides blast radius mapping, rollout or rollback design, stack dispatch, execution-context selection, and operational coupling analysis. Use together with repo-conventions, terminal-context-bridge when terminal execution is involved, and the relevant stack-specific skills.
+description: DevOps implementation skill. Guides blast radius mapping, rollout or rollback design, stack dispatch, execution-context selection, and operational coupling analysis. Use with repo-conventions and relevant stack-specific skills. Use terminal-context-bridge before terminal commands that depend on AWS or Kubernetes context.
 ---
 
 # DevOps
@@ -9,18 +9,6 @@ Use this skill when implementing CI/CD, IaC, deployment, IAM, secrets, or infras
 This skill maps blast radius, rollout, rollback, and stack dispatch. Use `delivery-gates` and the active profile for task mode and approval.
 
 Complements `repo-conventions` with operational depth.
-Load additional specialist skills as required:
-
-- `github-actions` for workflow-local GitHub Actions and dependency lockfiles.
-- `github-actions-local` when repository-specific workflow or lockfile conventions apply.
-- `docker-patterns` for Dockerfiles, Docker Compose topology, image hardening, and container orchestration conventions.
-- `aws-cost-optimizer` for AWS cost analysis, Cost Explorer, rightsizing, and savings recommendations.
-- `terraform-terragrunt` for Terraform, Terragrunt, and Atlantis-driven repositories.
-- `terraform-style-guide` alongside `terraform-terragrunt` when authoring or reviewing Terraform HCL.
-- `cdk-aws` for AWS CDK config or stack changes.
-- `argocd-gitops` for ArgoCD, GitOps repositories, manifest update flows, and Helm/Kubernetes GitOps surfaces.
-- `ansible-ops` for Ansible playbooks, inventories, roles, or operator wrappers.
-- `terminal-context-bridge` before terminal commands that depend on AWS or Kubernetes context.
 
 ## Stack dispatch
 
@@ -32,9 +20,9 @@ Choose the narrowest specialist skill set that matches the touched surface:
 - AWS cost analysis, Cost Explorer queries, rightsizing, waste detection, Savings Plans, or Reserved Instance evaluation -> `aws-cost-optimizer`
 - Terraform modules, Terragrunt live repos, Atlantis config, generated providers/backends, or shared HCL -> `terraform-terragrunt` plus `terraform-style-guide` when Terraform HCL authoring or review is in scope
 - AWS CDK stacks, stack config repositories, or CloudFormation-oriented diff/deploy flows -> `cdk-aws`
-- ArgoCD applications, manifest repositories, Helm values/charts, or workflow-driven GitOps updates -> `argocd-gitops`
+- ArgoCD applications, GitOps manifests, Helm charts or values in GitOps repositories, or workflow-driven GitOps updates -> `argocd-gitops`
 - Ansible playbooks, roles, inventories, `ansible.cfg`, or wrapper CLIs -> `ansible-ops`
-- Any terminal step using `aws`, `terraform`, `terragrunt`, `cdk`, `kubectl`, `helm`, or `argocd` against real environments -> `terminal-context-bridge`
+- Terminal commands that depend on AWS or Kubernetes context -> `terminal-context-bridge`
 
 Multiple specialist skills may be loaded together when the change crosses surfaces, for example GitHub Actions orchestrating ArgoCD manifest updates or Terragrunt planning against a specific AWS account.
 
@@ -55,7 +43,7 @@ Before writing files or running commands:
 
 - Identify the source of truth: GitOps repo, Atlantis/Terragrunt live repo, CDK config repo, Ansible inventory, or workflow repo.
 - Resolve target environment, account, region, cluster, namespace, and ArgoCD project up front.
-- If terminal work depends on AWS or Kubernetes context, load `terminal-context-bridge`; if a private or local overlay such as `terminal-context-aws-k8s` is available, let the bridge use it. Otherwise ask and do not guess `prod`.
+- If terminal work depends on AWS or Kubernetes context, use `terminal-context-bridge` to resolve and verify the target. Ask only if the target or its mapping cannot be confirmed.
 - Keep context export or selection and the first target command in the same shell session.
 - Determine whether rollout happens by merge, Atlantis plan/apply, ArgoCD auto-sync, reusable workflow call, or manual operator step.
 - Never execute direct infrastructure mutations such as `terraform apply` or `kubectl apply`; use plan, diff, synth, lint, or check outputs for validation.

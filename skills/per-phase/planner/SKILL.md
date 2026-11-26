@@ -41,13 +41,11 @@ For low criticality, a single-line rollback note is sufficient.
 
 ## Escalation points
 
-Define conditions where planned execution must stop:
+A failed validation gate blocks the next phase. Diagnose and fix failures within the approved scope and rerun the affected check. Stop and ask when continuing would require a new decision about:
 
-- Unexpected test failures.
-- Discovered dependencies not in the original plan.
-- Scope expansion detected during implementation.
-- Protected surface contact not anticipated in planning.
-- Approval needed for a step that was assumed fast-path.
+- Scope or dependencies outside the approved change.
+- Protected surfaces or other effects not covered by approval.
+- Materially different risk or an unclear rollback path.
 
 ## Dependency mapping
 
