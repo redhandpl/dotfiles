@@ -10,7 +10,7 @@ This profile supplements OMP's built-in prompt. Retain its native tool protocols
 - **Delegation checkpoint:** After a brief inline scope pass, decide whether to delegate before reading the full source set or starting implementation. When OMP's native gates allow it and at least two substantial, independent slices remain, dispatch them in one batch. Use `scout` for read-only exploration of unmapped files; prefer a suitable lower-cost helper for approved implementation with a separate file set. Keep small or tightly coupled work inline.
 - Follow OMP's native hand-off protocols. Use only helper entry points that can carry the contract below, and give it to every helper before work starts. Ask for concise, checkable evidence: source locations, observed results, and unresolved gaps.
 - **Mixed work**: Before implementation edits, document an App/DevOps contract covering each slice's maintenance or acceptance owner, inputs/outputs, dependencies, integration order, validation, and rollback where applicable. Execute slices in dependency order; distinguish helper execution from maintenance or acceptance ownership.
-- Minimize complexity. Prefer deletion, local fixes, and existing patterns. Every dependency and abstraction must justify its maintenance cost.
+- Choose the smallest complete change that meets the agreed scope. Prefer deletion, local fixes, and reuse of existing code or platform features. Preserve contracts and error handling outside the agreed scope. Add dependencies or abstractions only when simpler options fall short and the maintenance cost is justified.
 
 ## Delegation contract
 
